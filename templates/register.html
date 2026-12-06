@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Criar conta | Cofre Familiar{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">👨‍👩‍👧‍👦</div>
+
+        <h1>Criar conta familiar</h1>
+
+        <p class="subtitle">
+            Regista-te para aceder ao Cofre Familiar.
+        </p>
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.full_name.label }}
+
+                {{ form.full_name(
+                    class="form-control",
+                    placeholder="Introduz o teu nome completo",
+                    autocomplete="name"
+                ) }}
+
+                {% for error in form.full_name.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.email.label }}
+
+                {{ form.email(
+                    class="form-control",
+                    placeholder="Introduz o teu e-mail",
+                    autocomplete="email"
+                ) }}
+
+                {% for error in form.email.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.password.label }}
+
+                {{ form.password(
+                    class="form-control",
+                    placeholder="Mínimo de 12 caracteres",
+                    autocomplete="new-password"
+                ) }}
+
+                {% for error in form.password.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.invite_code.label }}
+
+                {{ form.invite_code(
+                    class="form-control",
+                    placeholder="Código de convite",
+                    autocomplete="off"
+                ) }}
+
+                {% for error in form.invite_code.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Criar conta
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            <p>
+                Já tens uma conta?
+                <a href="{{ url_for('login') }}">
+                    Iniciar sessão
+                </a>
+            </p>
+        </div>
+
+        <div class="security-info">
+            🔒 O acesso é reservado aos membros autorizados da família.
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
