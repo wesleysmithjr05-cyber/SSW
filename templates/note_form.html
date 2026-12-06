@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Nova nota | PTOTEÇÃO PRIVADA{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h1>📝 Criar nota privada</h1>
+
+    <p class="subtitle">
+        Escreve uma informação que pretendes guardar de forma privada.
+    </p>
+
+    <form method="POST" action="{{ url_for('new_note') }}">
+
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+
+            {{ form.title.label }}
+
+            {{ form.title(
+                class="form-control",
+                placeholder="Título da nota"
+            ) }}
+
+            {% for error in form.title.errors %}
+                <small class="error">{{ error }}</small>
+            {% endfor %}
+
+        </div>
+
+        <div class="form-group">
+
+            {{ form.content.label }}
+
+            {{ form.content(
+                class="form-control",
+                rows="8",
+                placeholder="Escreve aqui a tua nota..."
+            ) }}
+
+            {% for error in form.content.errors %}
+                <small class="error">{{ error }}</small>
+            {% endfor %}
+
+        </div>
+
+        <div class="form-warning">
+            ✅Guarde aqui com segurança PINs bancários, palavras-passe,
+            códigos OTP ou informações que permitam movimentar o seu dinheiro.
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+            🔒 Encriptar e guardar
+        </button>
+
+        <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
