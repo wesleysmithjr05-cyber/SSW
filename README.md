@@ -1,2 +1,0 @@
-# SSW
-Sistema de Segurança 
