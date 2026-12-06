@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172554">
+
+    <title>{% block title %}Cofre Familiar{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="container header-content">
+
+            <a href="{{ url_for('index') }}" class="logo">
+                🔐 Cofre Familiar
+            </a>
+
+            {% if current_user.is_authenticated %}
+                <nav class="navigation">
+                    <a href="{{ url_for('dashboard') }}">Início</a>
+                    <a href="{{ url_for('new_record') }}">Adicionar conta</a>
+                    <a href="{{ url_for('new_note') }}">Notas privadas</a>
+                    <a href="{{ url_for('history') }}">Histórico</a>
+                    <a href="{{ url_for('logout') }}" class="logout-link">Sair</a>
+                </nav>
+            {% endif %}
+
+        </div>
+    </header>
+
+    <main class="container main-content">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="messages">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Cofre Familiar — Acesso privado e protegido.</p>
+    </footer>
+
+</body>
+</html>
