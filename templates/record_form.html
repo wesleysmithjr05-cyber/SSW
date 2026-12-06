@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Adicionar conta | PROTEÇÃO DE DADOS PESSOAIS{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h1>Adicionar conta ou carteira</h1>
+
+    <p class="subtitle">
+        Regista tuas informações financeiras.
+    </p>
+
+    <form method="POST" action="{{ url_for('new_record') }}">
+
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.holder_name.label }}
+
+            {{ form.holder_name(
+                class="form-control",
+                placeholder="Nome do titular"
+            ) }}
+
+            {% for error in form.holder_name.errors %}
+                <small class="error">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.provider.label }}
+
+            {{ form.provider(class="form-control") }}
+        </div>
+
+        <div class="form-group">
+            {{ form.account_type.label }}
+
+            {{ form.account_type(class="form-control") }}
+        </div>
+
+        <div class="form-group">
+            {{ form.account_reference.label }}
+
+            {{ form.account_reference(
+                class="form-control",
+                placeholder="Número da conta ou telefone"
+            ) }}
+
+            {% for error in form.account_reference.errors %}
+                <small class="error">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.label.label }}
+
+            {{ form.label(
+                class="form-control",
+                placeholder="Ex.: Conta familiar"
+            ) }}
+        </div>
+
+        <div class="form-warning">
+            🔗 Com segurança, introduza o PIN, palavra-passe bancária,
+            CVV ou código OTP neste formulário assim que for necessário.
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+            Guardar registo
+        </button>
+
+        <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
