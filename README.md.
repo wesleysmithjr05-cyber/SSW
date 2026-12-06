@@ -1,0 +1,33 @@
+# PROTEÇÃO DE DADOS
+
+Sistema privado para registar e consultar informações de contas bancárias e carteiras móveis da família.
+
+## Funcionalidades
+
+- Registo de utilizadores.
+- Acesso protegido por e-mail e palavra-passe.
+- Registo de contas bancárias.
+- Registo de carteiras móveis.
+- Identificação dos titulares.
+- Referências de contas parcialmente ocultas.
+- Notas privadas encriptadas.
+- Histórico de atividades.
+- Notificações por e-mail.
+- Acesso através de navegador.
+
+## Tecnologias
+
+- Python
+- Flask
+- Flask-SQLAlchemy
+- Flask-Login
+- Flask-WTF
+- SQLite ou PostgreSQL
+- Cryptography
+
+## Instalação
+
+Instalar as dependências:
+
+```bash
+pip install -r requirements.txt
