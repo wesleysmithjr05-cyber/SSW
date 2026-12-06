@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar sessão | Cofre Familiar{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">🔐</div>
+
+        <h1>Bem-vindo ao Cofre Familiar</h1>
+
+        <p class="subtitle">
+            Acede à área privada da tua família.
+        </p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.email.label }}
+
+                {{ form.email(
+                    class="form-control",
+                    placeholder="Introduz o teu e-mail",
+                    autocomplete="email"
+                ) }}
+
+                {% for error in form.email.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.password.label }}
+
+                {{ form.password(
+                    class="form-control",
+                    placeholder="Introduz a tua palavra-passe",
+                    autocomplete="current-password"
+                ) }}
+
+                {% for error in form.password.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Entrar
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            <p>
+                Ainda não tens uma conta?
+                <a href="{{ url_for('register') }}">
+                    Criar conta
+                </a>
+            </p>
+        </div>
+
+        <div class="security-info">
+            🔒 Área privada. Apenas membros autorizados podem entrar.
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
