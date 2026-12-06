@@ -1,0 +1,35 @@
+# Ambiente virtual Python
+venv/
+env/
+.venv/
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Ficheiros Python temporários
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Base de dados local
+*.db
+*.sqlite
+*.sqlite3
+
+# Ficheiros de configuração do editor
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Testes e cobertura
+.pytest_cache/
+.coverage
+htmlcov/
