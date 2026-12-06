@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Histórico | PROTEÇÃO PRIVADA{% endblock %}
+
+{% block content %}
+
+<section class="panel">
+
+    <div class="page-heading">
+        <h1>📋 Histórico de atividades</h1>
+
+        <p>
+            Consulta as atividades realizadas no Cofre Familiar.
+        </p>
+    </div>
+
+    {% if logs %}
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Utilizador</th>
+                    <th>Atividade</th>
+                    <th>Data e hora</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in logs %}
+
+                <tr>
+
+                    <td>
+                        {{ users[item.user_id].full_name if item.user_id in users else "Utilizador" }}
+                    </td>
+
+                    <td>
+                        {{ item.action }}
+                    </td>
+
+                    <td>
+                        {{ item.created_at.strftime("%d/%m/%Y %H:%M:%S") }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <p>Ainda não existem atividades registadas.</p>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
