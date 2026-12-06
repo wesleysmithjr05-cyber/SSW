@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ note.title }} | PROTEÇÃO PRIVADA{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <div class="auth-icon">🔐</div>
+
+    <h1>{{ note.title }}</h1>
+
+    <p class="subtitle">
+        Nota privada encriptada.
+    </p>
+
+    <div class="note-content">
+        {{ content }}
+    </div>
+
+    <div class="security-info">
+        🔒 Esta nota só pode ser consultada pelo utilizador que a criou.
+    </div>
+
+    <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">
+        Voltar ao painel
+    </a>
+
+</div>
+
+{% endblock %}
