@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Painel | PROTEÇÃO DE DADOS PESSOAIS{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <h1>Olá, {{ current_user.full_name }} 👋</h1>
+    <p>Bem-vindo ao espaço financeiro privado.</p>
+</section>
+
+<div class="actions">
+    <a class="btn btn-primary" href="{{ url_for('new_record') }}">
+        + Adicionar conta
+    </a>
+
+    <a class="btn btn-secondary" href="{{ url_for('new_note') }}">
+        + Criar nota privada
+    </a>
+</div>
+
+<section class="panel">
+
+    <h2>🏦 Contas e carteiras registadas</h2>
+
+    {% if records %}
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Titular</th>
+                    <th>Instituição</th>
+                    <th>Tipo</th>
+                    <th>Referência</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.holder_name }}</td>
+                    <td>{{ record.provider }}</td>
+                    <td>{{ record.account_type }}</td>
+                    <td>{{ record.masked_reference }}</td>
+                    <td>{{ record.label or "—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <p>Ainda não existem contas registadas.</p>
+
+    {% endif %}
+
+    <div class="security-info">
+        🔒 Por segurança, os números das contas e o PIN serão encriptados ponto-a-ponto.
+
+        Nunca introduzas PINs, palavras-passe bancárias ou códigos OTP.
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <h2>📝 As minhas notas privadas</h2>
+
+    {% if notes %}
+
+    <ul class="notes-list">
+
+        {% for note in notes %}
+
+        <li>
+            <a href="{{ url_for('view_note', note_id=note.id) }}">
+                {{ note.title }}
+            </a>
+
+            <span>
+                {{ note.created_at.strftime("%d/%m/%Y %H:%M") }}
+            </span>
+        </li>
+
+        {% endfor %}
+
+    </ul>
+
+    {% else %}
+
+    <p>Ainda não criaste notas privadas.</p>
+
+    {% endif %}
+
+    <div class="security-info">
+        As notas privadas são encriptadas e apenas o respetivo
+        criador pode consultá-las.
+    </div>
+
+</section>
+
+{% endblock %}
